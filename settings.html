@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/happi-hour-logo-transparent.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/happi-hour-logo-transparent.png">
+  <link rel="apple-touch-icon" href="assets/happi-hour-logo-transparent.png">
+  <title>Happi Hour | Settings</title>
+  <script src="scripts/theme.js"></script>
+  <style>
+    :root {
+      --amber: #f7c440;
+      --amber-deep: #f59b1a;
+      --foam: #fef4d9;
+      --coffee: #32180d;
+      --espresso: #1c0d06;
+      --tan: #f2ddb7;
+      --off-white: #fff9ed;
+      --success: #5cc18c;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--off-white);
+      background: radial-gradient(circle at top left, #573019, var(--espresso));
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header { padding: 24px clamp(24px, 6vw, 72px) 16px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .brand { display: flex; align-items: center; gap: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand-logo {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(255, 249, 237, 0.92), rgba(255, 249, 237, 0.6));
+      box-shadow: 0 10px 24px rgba(28, 13, 6, 0.35);
+      display: grid; place-items: center; padding: 6px;
+    }
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-links .nav-link-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 249, 237, 0.12);
+  border: 1px solid rgba(255, 249, 237, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 249, 237, 0.85);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
+  text-decoration: none;
+  position: relative;
+  padding: 0;
+  border-bottom: none;
+  line-height: 0;
+}
+.nav-links .nav-link-icon:hover,
+.nav-links .nav-link-icon:focus-visible,
+.nav-links .nav-link-icon.active {
+  background: rgba(247, 196, 64, 0.24);
+  border-color: var(--amber, #f7c440);
+  color: var(--espresso, #1c0d06);
+  transform: translateY(-2px);
+}
+.nav-icon-svg { width: 22px; height: 22px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+    main { padding: 24px clamp(24px, 6vw, 72px) 72px; }
+    .panel {
+      background: rgba(255, 249, 237, 0.06);
+      border: 1px solid rgba(255, 249, 237, 0.1);
+      border-radius: 24px;
+      padding: clamp(18px, 4vw, 28px);
+      display: grid;
+      gap: 24px;
+    }
+    .settings-grid {
+      display: grid;
+      gap: 20px;
+    }
+    @media (min-width: 960px) {
+      .settings-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    }
+
+    .settings-card {
+      background: rgba(255, 249, 237, 0.08);
+      border: 1px solid rgba(255, 249, 237, 0.16);
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+      box-shadow: 0 14px 28px rgba(12, 6, 3, 0.28);
+    }
+    .settings-card h2 { margin: 0 0 4px; font-size: 1.35rem; }
+    .settings-card p { margin: 0; color: rgba(255, 249, 237, 0.78); }
+
+    .form-block { display: grid; gap: 12px; }
+    .form-block label { display: grid; gap: 6px; font-weight: 600; }
+    .form-block input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 249, 237, 0.24);
+      background: rgba(255, 249, 237, 0.07);
+      color: var(--off-white);
+    }
+    .form-block input:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 4px rgba(247, 196, 64, 0.22);
+      background: rgba(247, 196, 64, 0.18);
+    }
+    .form-actions { display: flex; gap: 10px; align-items: center; }
+    .form-status { margin: 0; font-size: 0.85rem; color: rgba(255, 249, 237, 0.78); }
+    .form-status.error { color: #ff9ca0; }
+    .form-status.success { color: var(--success); }
+
+    .btn {
+      border: none; border-radius: 999px; padding: 10px 22px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--amber-deep));
+      color: var(--espresso);
+      box-shadow: 0 8px 18px rgba(245, 155, 26, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      background: rgba(255, 249, 237, 0.14);
+      color: var(--off-white);
+      border: 1px solid rgba(255, 249, 237, 0.3);
+    }
+    .btn-ghost:hover {
+      background: rgba(247, 196, 64, 0.24);
+      color: var(--espresso);
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      padding: 24px clamp(24px, 6vw, 72px) 48px;
+      color: rgba(255, 249, 237, 0.6);
+      font-size: 0.85rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    .display-options { display: grid; gap: 8px; }
+    .display-options label { display: inline-flex; gap: 8px; align-items: center; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="happi-hour.html">
+        <span class="brand-logo"><img src="assets/happi-hour-logo-transparent.png" alt=""></span>
+        Happi Hour
+      </a>
+      <div class="nav-links">
+        <a class="nav-link-icon" href="happi-hour.html" aria-label="Deals">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5V6a2 2 0 0 0-2-2h-5.5a2 2 0 0 0-1.414.586l-7.5 7.5a2 2 0 0 0 0 2.828l4.5 4.5a2 2 0 0 0 2.828 0l7.5-7.5A2 2 0 0 0 21 11.5Z"></path>
+          <path d="M16 8h.01"></path>
+        </svg>
+          <span class="sr-only">Deals</span>
+        </a>
+
+        <a class="nav-link-icon" href="shop.html" aria-label="Shop">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"></path>
+          <path d="M6 7h12"></path>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+        </svg>
+          <span class="sr-only">Shop</span>
+        </a>
+
+                <a class="nav-link-icon" href="notifications.html" aria-label="Notifications">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="sr-only">Notifications</span>
+        </a>
+      </div>
+
+      <div class="cta-group" id="nav-auth-slot">
+        <a class="btn btn-primary" href="auth.html">Sign In</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel settings-panel">
+      <h1 style="margin:0;">Settings</h1>
+      <p style="margin:0; color:rgba(255,249,237,0.75);">Manage your account details, preferences, and display options.</p>
+
+      <div class="settings-grid">
+        <section class="settings-card" aria-labelledby="account-settings-title">
+          <h2 id="account-settings-title">Account Settings</h2>
+          <form id="account-email-form" class="form-block">
+            <label for="account-email"><span>Email address</span>
+              <input type="email" id="account-email" placeholder="you@example.com" required />
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Update email</button>
+              <p class="form-status" id="account-email-status"></p>
+            </div>
+            <p style="font-size:0.82rem; margin:0; color:rgba(255,249,237,0.65);">We�ll send a confirmation link to your new email.</p>
+          </form>
+
+          <form id="account-phone-form" class="form-block">
+            <label for="account-phone"><span>Phone number</span>
+              <input type="tel" id="account-phone" placeholder="(555) 555-5555" />
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Update phone</button>
+              <p class="form-status" id="account-phone-status"></p>
+            </div>
+          </form>
+
+          <form id="account-password-form" class="form-block">
+            <label for="account-password"><span>New password</span>
+              <input type="password" id="account-password" minlength="8" placeholder="At least 8 characters" />
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Update password</button>
+              <p class="form-status" id="account-password-status"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-card" aria-labelledby="notification-settings-title">
+          <h2 id="notification-settings-title">Notification Settings</h2>
+          <p>Coming soon. We�re building customizable alerts so you can choose what vibes hit your inbox.</p>
+        </section>
+
+        <section class="settings-card" aria-labelledby="display-settings-title">
+          <h2 id="display-settings-title">Display Settings</h2>
+          <form id="display-settings-form" class="display-options">
+            <label>
+              <input type="radio" name="app-theme" value="dark" checked /> Dark mode
+            </label>
+            <label>
+              <input type="radio" name="app-theme" value="light" /> Light mode
+            </label>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2025 Happi Hour</span>
+    <a href="support.html">Support</a>
+    <span>Made for the nightlife folks who love a good deal.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://tnkffpdarwvyrgtcmimb.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRua2ZmcGRhcnd2eXJndGNtaW1iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgwNzc5NDEsImV4cCI6MjA3MzY1Mzk0MX0.Db1supuxxEEngxI0MX3IImRAS9W8ColwZDO7j0CWeLA";
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const emailForm = document.getElementById('account-email-form');
+    const emailInput = document.getElementById('account-email');
+    const emailStatus = document.getElementById('account-email-status');
+
+    const phoneForm = document.getElementById('account-phone-form');
+    const phoneInput = document.getElementById('account-phone');
+    const phoneStatus = document.getElementById('account-phone-status');
+
+    const passwordForm = document.getElementById('account-password-form');
+    const passwordInput = document.getElementById('account-password');
+    const passwordStatus = document.getElementById('account-password-status');
+
+    const themeForm = document.getElementById('display-settings-form');
+
+    let currentUser = null;
+
+    const setStatus = (el, message, tone = '') => {
+      if (!el) return;
+      el.textContent = message;
+      el.className = tone ? `form-status ${tone}` : 'form-status';
+    };
+
+    const ensureProfileRow = async (user) => {
+      const authId = user?.id;
+      if (!authId) return false;
+      const email = user.email || null;
+      const { data: existing, error } = await client
+        .from('users')
+        .select('auth_id')
+        .eq('auth_id', authId)
+        .maybeSingle();
+      if (error && error.code !== 'PGRST116') {
+        console.error('Unable to verify profile row', error);
+        throw error;
+      }
+      if (!existing) {
+        const payload = { auth_id: authId };
+        if (email) payload.email = email;
+        const { error: insertError } = await client.from('users').insert(payload);
+        if (insertError && insertError.code !== '23505') {
+          console.error('Unable to insert profile stub', insertError);
+          throw insertError;
+        }
+      }
+      return true;
+    };
+
+    const loadAccount = async () => {
+      const { data: { session } } = await client.auth.getSession();
+      if (!session?.user) {
+        window.location.href = 'auth.html';
+        return;
+      }
+      currentUser = session.user;
+      await ensureProfileRow(currentUser);
+
+      emailInput.value = currentUser.email || '';
+
+      try {
+        const { data: profile } = await client
+          .from('users')
+          .select('phone')
+          .eq('auth_id', currentUser.id)
+          .maybeSingle();
+        phoneInput.value = profile?.phone || '';
+      } catch (error) {
+        console.warn('Unable to load phone number', error);
+      }
+
+      const currentTheme = window.HHTheme?.getTheme?.() || 'dark';
+      const themeRadio = themeForm?.querySelector(`input[value="${currentTheme}"]`);
+      if (themeRadio) themeRadio.checked = true;
+    };
+
+    emailForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!currentUser) return;
+      const newEmail = emailInput.value.trim();
+      if (!newEmail || newEmail === currentUser.email) {
+        setStatus(emailStatus, 'No email changes detected.');
+        return;
+      }
+      setStatus(emailStatus, 'Sending confirmation�');
+      const { error } = await client.auth.updateUser({ email: newEmail });
+      if (error) {
+        setStatus(emailStatus, error.message, 'error');
+        return;
+      }
+      setStatus(emailStatus, 'Check your inbox to confirm the new email.', 'success');
+    });
+
+    phoneForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!currentUser) return;
+      const phone = phoneInput.value.trim();
+      setStatus(phoneStatus, 'Saving�');
+      try {
+        await ensureProfileRow(currentUser);
+        const { error } = await client
+          .from('users')
+          .update({ phone })
+          .eq('auth_id', currentUser.id);
+        if (error) throw error;
+        setStatus(phoneStatus, 'Phone number updated.', 'success');
+      } catch (error) {
+        console.error('phone update failed', error);
+        setStatus(phoneStatus, error.message || 'Could not update phone number.', 'error');
+      }
+    });
+
+    passwordForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!currentUser) return;
+      const password = passwordInput.value;
+      if (!password || password.length < 8) {
+        setStatus(passwordStatus, 'Password must be at least 8 characters.', 'error');
+        return;
+      }
+      setStatus(passwordStatus, 'Updating password�');
+      const { error } = await client.auth.updateUser({ password });
+      if (error) {
+        setStatus(passwordStatus, error.message, 'error');
+        return;
+      }
+      passwordInput.value = '';
+      setStatus(passwordStatus, 'Password updated.', 'success');
+    });
+
+    themeForm?.addEventListener('change', (event) => {
+      if (!event.target.matches('input[name="app-theme"]')) return;
+      const theme = event.target.value === 'light' ? 'light' : 'dark';
+      window.HHTheme?.setTheme(theme);
+    });
+
+    loadAccount();
+  </script>
+  <script type="module" src="scripts/require-auth.js"></script>
+  <script type="module" src="scripts/nav-auth.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/happi-hour-logo-transparent.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/happi-hour-logo-transparent.png">
+  <link rel="apple-touch-icon" href="assets/happi-hour-logo-transparent.png">
+  <title>Happi Hour | Your Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --amber: #f7c440;
+      --amber-deep: #f59b1a;
+      --foam: #fef4d9;
+      --coffee: #32180d;
+      --espresso: #1c0d06;
+      --tan: #f2ddb7;
+      --off-white: #fff9ed;
+      --success: #5cc18c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      color: var(--off-white);
+      background: radial-gradient(circle at top left, #5d311b, var(--espresso));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    header { padding: 24px clamp(24px, 6vw, 72px) 16px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .brand { display: flex; align-items: center; gap: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand-logo {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(255, 249, 237, 0.92), rgba(255, 249, 237, 0.6));
+      box-shadow: 0 10px 24px rgba(28, 13, 6, 0.35);
+      display: grid; place-items: center; padding: 6px;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.95rem; }
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-links .nav-link-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 249, 237, 0.12);
+  border: 1px solid rgba(255, 249, 237, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 249, 237, 0.85);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
+  text-decoration: none;
+  position: relative;
+  padding: 0;
+  border-bottom: none;
+  line-height: 0;
+}
+.nav-links .nav-link-icon:hover,
+.nav-links .nav-link-icon:focus-visible,
+.nav-links .nav-link-icon.active {
+  background: rgba(247, 196, 64, 0.24);
+  border-color: var(--amber, #f7c440);
+  color: var(--espresso, #1c0d06);
+  transform: translateY(-2px);
+}
+.nav-icon-svg {
+  width: 22px;
+  height: 22px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+    .nav-links a { padding-bottom: 6px; border-bottom: 2px solid transparent; transition: border-color 0.2s ease, color 0.2s ease; }
+    .nav-links a:hover, .nav-links a:focus { border-color: var(--amber); color: var(--amber); }
+    .btn {
+      border: none; border-radius: 999px; padding: 10px 22px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--amber-deep));
+      color: var(--espresso);
+      box-shadow: 0 12px 24px rgba(245, 155, 26, 0.35);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible { transform: translateY(-2px); }
+    .btn-ghost {
+      background: rgba(255, 249, 237, 0.12);
+      color: var(--off-white);
+      border: 1px solid rgba(255, 249, 237, 0.24);
+    }
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      background: rgba(247, 196, 64, 0.2);
+      border-color: var(--amber);
+      color: var(--espresso);
+      transform: translateY(-2px);
+    }
+    .btn-danger {
+      background: transparent;
+      border: 1px solid rgba(255, 107, 107, 0.6);
+      color: rgba(255, 107, 107, 0.85);
+    }
+    .btn-danger:hover,
+    .btn-danger:focus-visible {
+      background: rgba(255, 107, 107, 0.18);
+      color: var(--espresso);
+      transform: translateY(-2px);
+    }
+
+    main { flex: 1; padding: 24px clamp(24px, 6vw, 72px) 72px; display: grid; gap: 28px; }
+    .hero {
+      background: rgba(255, 249, 237, 0.08);
+      border: 1px solid rgba(255, 249, 237, 0.16);
+      border-radius: 32px;
+      padding: clamp(24px, 4vw, 48px);
+      display: grid;
+      gap: 12px;
+      box-shadow: 0 18px 48px rgba(12, 6, 3, 0.35);
+    }
+    .hero-header { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .hero-counters { display:flex; gap:12px; flex-wrap:wrap; margin-left:auto; align-items:flex-start; }
+    .hero-counters .friends-counter { min-width:120px; }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(255, 249, 237, 0.2);
+      display: grid; place-items: center;
+      font-size: 1.6rem; font-weight: 700; color: var(--espresso);
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar.has-photo {
+      background: rgba(255, 249, 237, 0.08);
+    }
+    .avatar-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .avatar.has-photo .avatar-photo {
+      display: block;
+    }
+    .avatar-initials {
+      letter-spacing: 0.05em;
+    }
+    .avatar.has-photo .avatar-initials {
+      display: none;
+    }
+    .profile-details {
+      display:grid;
+      gap:18px;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      margin-top:24px;
+    }
+    .detail-card {
+      background:rgba(255,249,237,0.05);
+      border:1px solid rgba(255,249,237,0.12);
+      border-radius:18px;
+      padding:16px;
+      display:grid;
+      gap:6px;
+    }
+    .detail-label {
+      font-size:0.75rem;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      color:rgba(255,249,237,0.65);
+    }
+    .detail-value {
+      font-size:1.05rem;
+      font-weight:600;
+      color:var(--off-white);
+      word-break:break-word;
+    }
+    .profile-bio {
+      display:grid;
+      gap:8px;
+      margin-top:12px;
+    }
+    #profile-bio {
+      margin:0;
+      color:var(--off-white);
+      line-height:1.6;
+      max-width:60ch;
+    }
+    .empty-text {
+      color:rgba(255,249,237,0.55);
+      font-weight:500;
+    }
+    .friends-counter {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      min-width:120px;
+      padding:14px 18px;
+      border-radius:18px;
+      background:rgba(255,249,237,0.08);
+      border:1px solid rgba(255,249,237,0.16);
+      text-align:center;
+      text-decoration:none;
+      transition:background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+      color:var(--off-white);
+    }
+    .friends-counter:hover,
+    .friends-counter:focus-visible {
+      transform:translateY(-2px);
+      background:rgba(247,196,64,0.18);
+      border-color:var(--amber);
+      box-shadow:0 12px 28px rgba(247,196,64,0.22);
+    }
+    .friends-counter .counter-value {
+      font-size:1.6rem;
+      font-weight:700;
+      line-height:1;
+    }
+    .friends-counter .counter-label {
+      font-size:0.8rem;
+      letter-spacing:0.12em;
+      text-transform:uppercase;
+      color:rgba(255,249,237,0.75);
+    }
+    .friends-counter.pending.has-pending .counter-value {
+      color:var(--amber);
+    }
+    .leaderboard-section {
+      display:grid;
+      gap:16px;
+    }
+    .leaderboard-card {
+      background:rgba(255,249,237,0.07);
+      border:1px solid rgba(255,249,237,0.14);
+      border-radius:24px;
+      padding:24px clamp(18px,4vw,28px);
+      display:grid;
+      gap:18px;
+      box-shadow:0 16px 32px rgba(12,6,3,0.28);
+    }
+    .leaderboard-card header {
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .leaderboard-card header h2 {
+      margin:0;
+      font-size:1.4rem;
+    }
+    .leaderboard-subtitle {
+      margin:0;
+      color:rgba(255,249,237,0.7);
+      font-size:0.95rem;
+    }
+    .leaderboard-list {
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:grid;
+      gap:10px;
+    }
+    .leaderboard-item {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:12px 16px;
+      border-radius:16px;
+      background:rgba(255,249,237,0.05);
+      border:1px solid rgba(255,249,237,0.08);
+      transition:transform .15s ease, border-color .15s ease;
+    }
+    .leaderboard-item.you {
+      border-color:rgba(247,196,64,0.6);
+      background:rgba(247,196,64,0.18);
+      transform:translateY(-1px);
+    }
+    .leaderboard-rank {
+      font-weight:700;
+      color:var(--amber);
+      min-width:2.6ch;
+    }
+    .leaderboard-name {
+      flex:1;
+      font-weight:600;
+      color:var(--off-white);
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .leaderboard-wins {
+      font-weight:600;
+      color:rgba(255,249,237,0.75);
+    }
+    .leaderboard-empty {
+      margin:0;
+      color:rgba(255,249,237,0.6);
+      font-weight:500;
+    }
+    .leaderboard-footer {
+      border-top:1px solid rgba(255,249,237,0.12);
+      padding-top:14px;
+      font-size:0.9rem;
+      color:rgba(255,249,237,0.75);
+    }
+    .favorites-section {
+      margin-top:32px;
+      display:grid;
+      gap:18px;
+    }
+    .favorites-card {
+      background:rgba(255,249,237,0.07);
+      border:1px solid rgba(255,249,237,0.14);
+      border-radius:28px;
+      padding:clamp(20px, 4vw, 36px);
+      display:grid;
+      gap:16px;
+      box-shadow:0 16px 40px rgba(12, 6, 3, 0.3);
+    }
+    .favorites-heading {
+      display:grid;
+      gap:8px;
+    }
+    .favorites-heading p {
+      margin:0;
+      color:rgba(255,249,237,0.7);
+    }
+    .favorites-intro {
+      display:grid;
+      gap:6px;
+    }
+    .favorites-intro h3 {
+      margin:0;
+      font-size:1.1rem;
+      color:var(--off-white);
+    }
+    .favorites-intro p {
+      margin:0;
+      color:rgba(255,249,237,0.7);
+    }
+    .preference-grid {
+      display:grid;
+      gap:12px;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    }
+    .preference-card {
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(247,196,64,0.16);
+      color:var(--espresso);
+      font-weight:600;
+      cursor:pointer;
+      transition:transform .2s ease, background .2s ease;
+    }
+    .preference-card:hover,
+    .preference-card.active {
+      transform:translateY(-3px);
+      background:rgba(247,196,64,0.3);
+    }
+    .favorites-actions {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .profile-settings-link {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 249, 237, 0.14);
+      border: 1px solid rgba(255, 249, 237, 0.24);
+      color: rgba(255, 249, 237, 0.85);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+    }
+    .profile-settings-link:hover, .profile-settings-link:focus-visible {
+      background: rgba(247, 196, 64, 0.24);
+      border-color: var(--amber);
+      color: var(--espresso);
+      transform: translateY(-1px);
+    }
+    .profile-settings-link svg {
+      width: 20px; height: 20px;
+    }
+
+    .friendship-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255, 249, 237, 0.06);
+      border: 1px solid rgba(255, 249, 237, 0.18);
+    }
+    .friendship-actions[hidden] {
+      display: none !important;
+    }
+    .friendship-status {
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.95rem;
+      color: rgba(255, 249, 237, 0.85);
+    }
+    .friendship-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .friendship-buttons .btn {
+      min-width: 150px;
+    }
+
+.hero-actions {
+      margin-top:20px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    footer {
+      padding: 24px clamp(24px, 6vw, 72px) 48px;
+      color: rgba(255, 249, 237, 0.6);
+      font-size: 0.85rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .nav { flex-direction: column; align-items: flex-start; gap: 18px; }
+      #profile-bio { max-width: none; }
+      .hero-counters { width: 100%; margin-left: 0; }
+      .hero-counters .friends-counter { flex: 1; min-width: 0; }
+      .friendship-actions { flex-direction: column; align-items: stretch; }
+      .friendship-status { min-width: auto; }
+      .friendship-buttons { width: 100%; }
+      .friendship-buttons .btn { flex: 1; min-width: 0; }
+    }
+  </style>
+  <script src="scripts/theme.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="happi-hour.html">
+        <span class="brand-logo"><img src="assets/happi-hour-logo-transparent.png" alt=""></span>
+        Happi Hour
+      </a>
+            <div class="nav-links">
+        <a class="nav-link-icon" href="happi-hour.html" aria-label="Deals">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5V6a2 2 0 0 0-2-2h-5.5a2 2 0 0 0-1.414.586l-7.5 7.5a2 2 0 0 0 0 2.828l4.5 4.5a2 2 0 0 0 2.828 0l7.5-7.5A2 2 0 0 0 21 11.5Z"></path>
+          <path d="M16 8h.01"></path>
+        </svg>
+          <span class="sr-only">Deals</span>
+        </a>
+        
+        <a class="nav-link-icon" href="shop.html" aria-label="Shop">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"></path>
+          <path d="M6 7h12"></path>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+        </svg>
+          <span class="sr-only">Shop</span>
+
+                <a class="nav-link-icon" href="notifications.html" aria-label="Notifications">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="sr-only">Notifications</span>
+        </a></div>
+
+      <div class="cta-group" id="nav-auth-slot">
+        <a class="btn btn-primary" href="auth.html">Sign In</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-header">
+        <div class="avatar" id="avatar" aria-hidden="true">
+        <img id="avatar-photo" class="avatar-photo" alt="" loading="lazy" />
+        <span class="avatar-initials" id="avatar-initials"></span>
+        </div>
+        <div>
+          <span class="detail-label">Name</span>
+          <h1 id="profile-name" style="margin:4px 0 0; font-size:2rem;"></h1>
+        </div>
+        <div class="hero-counters">
+          <a id="profile-friends-link" class="friends-counter" href="friends.html">
+            <span id="friends-count" class="counter-value">0</span>
+            <span class="counter-label">Friends</span>
+          </a>
+          <a id="profile-pending-link" class="friends-counter pending" href="pending.html">
+            <span id="pending-count" class="counter-value">0</span>
+            <span class="counter-label">Pending</span>
+          </a>
+        </div>
+        <a class="profile-settings-link" href="settings.html" aria-label="Open settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="profile-details" role="list">
+        <div class="detail-card" role="listitem">
+          <span class="detail-label">Display name</span>
+          <span class="detail-value" id="profile-display">Loading&hellip;</span>
+        </div>
+        <div class="detail-card" role="listitem">
+          <span class="detail-label">Home base</span>
+          <span class="detail-value" id="profile-home-base">Loading&hellip;</span>
+        </div>
+        <div class="detail-card" role="listitem">
+          <span class="detail-label">Type of night</span>
+          <span class="detail-value" id="profile-night">Loading&hellip;</span>
+        </div>
+      </div>
+
+      <div class="profile-bio">
+        <span class="detail-label">Bio</span>
+        <p id="profile-bio">Loading&hellip;</p>
+      </div>
+
+      <div id="friendship-actions" class="friendship-actions" hidden>
+        <p id="friendship-status-text" class="friendship-status">Checking connection&hellip;</p>
+        <div class="friendship-buttons">
+          <button id="friendship-primary-btn" class="btn btn-primary" type="button">Add friend</button>
+          <button id="friendship-secondary-btn" class="btn btn-ghost" type="button">Cancel request</button>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button id="edit-profile-btn" class="btn btn-primary" type="button">Edit profile</button>
+        <button id="signout-btn" class="btn btn-ghost" type="button">Sign out</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>&copy; 2025 Happi Hour</span>
+    <a href="support.html">Support</a>
+    <span>Made for the nightlife folks who love a good deal.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://tnkffpdarwvyrgtcmimb.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRua2ZmcGRhcnd2eXJndGNtaW1iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgwNzc5NDEsImV4cCI6MjA3MzY1Mzk0MX0.Db1supuxxEEngxI0MX3IImRAS9W8ColwZDO7j0CWeLA";
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const friendsLinkEl = document.getElementById("profile-friends-link");
+    const pendingLinkEl = document.getElementById("profile-pending-link");
+    const leaderboardSectionEl = document.getElementById('arcade-leaderboard-section');
+    const leaderboardListEl = document.getElementById('arcade-leaderboard-list');
+    const leaderboardEmptyEl = document.getElementById('arcade-leaderboard-empty');
+    const leaderboardYouEl = document.getElementById('arcade-leaderboard-you');
+    const friendsCountEl = document.getElementById("friends-count");
+    const pendingCountEl = document.getElementById("pending-count");
+    const profileNameEl = document.getElementById("profile-name");
+    const pageTitleEl = document.querySelector("title");
+    const heroActionsEl = document.querySelector(".hero-actions");
+    const settingsLinkEl = document.querySelector(".profile-settings-link");
+    const editProfileBtn = document.getElementById("edit-profile-btn");
+    const signoutBtn = document.getElementById("signout-btn");
+    const avatarEl = document.getElementById("avatar");
+    const avatarPhotoEl = document.getElementById("avatar-photo");
+    const avatarInitialsEl = document.getElementById("avatar-initials");
+    const friendshipActionsEl = document.getElementById("friendship-actions");
+    const friendshipStatusEl = document.getElementById("friendship-status-text");
+    const friendshipPrimaryBtn = document.getElementById("friendship-primary-btn");
+    const friendshipSecondaryBtn = document.getElementById("friendship-secondary-btn");
+
+    const HOME_BASE_LABELS = {
+      "Penn State University": "Penn State University",
+      "State College": "Penn State University"
+    };
+    const DEFAULT_HOME_BASE = "Penn State University";
+
+    let viewerProfileRecord = null;
+    let activeProfileRecord = null;
+    let currentViewerUserId = null;
+    let currentTargetUserId = null;
+    let currentFriendshipRecord = null;
+    let lastSessionUser = null;
+    let currentViewerAuthId = null;
+    let currentTargetAuthId = null;
+    let currentViewerDisplayName = 'You';
+    let currentTargetDisplayName = null;
+
+    function initialsFromName(full) {
+      const clean = cleanText(full);
+      if (!clean) return "HH";
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (!parts.length) return "HH";
+      return parts.slice(0, 2).map(part => part[0].toUpperCase()).join("") || "HH";
+    }
+
+    function cleanText(value) {
+      if (typeof value === "string") return value.trim();
+      if (value === null || value === undefined) return "";
+      return String(value).trim();
+    }
+
+    function setField(id, rawValue, fallback, options = {}) {
+      const { treatFallbackAsValue = false } = options;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const value = cleanText(rawValue);
+      if (value) {
+        el.textContent = value;
+        if (el.classList) el.classList.remove("empty-text");
+      } else {
+        el.textContent = fallback;
+        if (el.classList) {
+          if (treatFallbackAsValue) el.classList.remove("empty-text");
+          else el.classList.add("empty-text");
+        }
+      }
+    }
+
+    function decorateHandle(value) {
+      const cleaned = cleanText(value);
+      if (!cleaned) return "";
+      return cleaned.startsWith('@') ? cleaned : `@${cleaned}`;
+    }
+
+    function updateAvatarDisplay(name, url) {
+      if (!avatarEl) return;
+      const initials = initialsFromName(name || "");
+      if (avatarInitialsEl) avatarInitialsEl.textContent = initials;
+      const cleanedUrl = cleanText(url);
+      if (cleanedUrl) {
+        if (avatarPhotoEl) {
+          avatarPhotoEl.src = cleanedUrl;
+          avatarPhotoEl.style.display = 'block';
+        }
+        avatarEl.classList.add('has-photo');
+      } else {
+        if (avatarPhotoEl) {
+          avatarPhotoEl.removeAttribute('src');
+          avatarPhotoEl.style.display = 'none';
+        }
+        avatarEl.classList.remove('has-photo');
+      }
+    }
+
+    function toggleSelfVisibility(isSelfView) {
+      if (heroActionsEl) heroActionsEl.style.display = isSelfView ? 'flex' : 'none';
+      if (settingsLinkEl) settingsLinkEl.style.display = isSelfView ? 'inline-flex' : 'none';
+    }
+
+    function resolveProfileName(profile, fallback = 'Someone') {
+      if (!profile) return fallback;
+      const parts = [
+        cleanText(profile.first_name),
+        cleanText(profile.last_name)
+      ].filter(Boolean);
+      if (parts.length) return parts.join(' ').trim();
+      const username = cleanText(profile.username);
+      if (username) return username.startsWith('@') ? username : `@${username}`;
+      return fallback;
+    }
+
+    function hideFriendshipButton(button) {
+      if (!button) return;
+      button.style.display = 'none';
+      button.disabled = false;
+      button.onclick = null;
+    }
+
+    function showFriendshipButton(button, options = {}) {
+      if (!button) return;
+      const { text = '', variant = 'primary', disabled = false, onClick = null } = options;
+      const classes = ['btn'];
+      if (variant === 'ghost') classes.push('btn-ghost');
+      else if (variant === 'danger') classes.push('btn-danger');
+      else classes.push('btn-primary');
+      button.className = classes.join(' ');
+      button.textContent = text;
+      button.disabled = Boolean(disabled);
+      button.style.display = 'inline-flex';
+      button.onclick = onClick || null;
+    }
+
+    async function createFriendRequestNotification({ requesterUserId, requesterAuthId, requesterName, addresseeUserId, addresseeAuthId, addresseeName }) {
+      const targetAuthId = cleanText(addresseeAuthId);
+      if (!targetAuthId) return;
+      const requesterLabel = cleanText(requesterName) || 'Someone';
+      const metadata = {
+        kind: 'friend_request',
+        url: 'notifications.html?filter=friends',
+        label: 'Open notifications',
+        pending_url: 'pending.html',
+        requester_id: requesterUserId,
+        requester_auth_id: requesterAuthId || null,
+        addressee_id: addresseeUserId,
+        addressee_auth_id: targetAuthId
+      };
+      const payload = {
+        user_id: targetAuthId,
+        type: 'friends',
+        title: `${requesterLabel} sent you a friend request`,
+        body: `Review your pending requests to connect with ${requesterLabel}.`,
+        metadata,
+        cta_url: 'notifications.html?filter=friends',
+        cta_label: 'Open notifications'
+      };
+      const { error } = await client
+        .from('notifications')
+        .insert([payload]);
+      if (error) {
+        if (error.code === '42P01') {
+          console.warn('[profile] notifications table missing, skipping friend request notification');
+        } else {
+          console.warn('[profile] failed to insert friend request notification', error);
+        }
+      }
+    }
+
+    async function createFriendAcceptanceNotification({ relationshipId, requesterAuthId, requesterUserId, requesterName, accepterAuthId, accepterUserId, accepterName }) {
+      const targetAuthId = cleanText(requesterAuthId);
+      if (!targetAuthId) return;
+
+      const accepterLabel = cleanText(accepterName) || 'A friend';
+      const metadata = {
+        kind: 'friend_acceptance',
+        friend_relationship_id: relationshipId || null,
+        requester_id: requesterUserId || null,
+        requester_auth_id: targetAuthId,
+        requester_name: cleanText(requesterName) || null,
+        accepter_id: accepterUserId || null,
+        accepter_auth_id: cleanText(accepterAuthId) || null,
+        accepter_name: accepterLabel,
+        friends_url: 'friends.html'
+      };
+      const payload = {
+        user_id: targetAuthId,
+        type: 'friends',
+        title: `${accepterLabel} accepted your friend request`,
+        body: `You and ${accepterLabel} are now connected on Happi Hour.`,
+        metadata,
+        cta_url: 'friends.html',
+        cta_label: 'View friends'
+      };
+      const { error } = await client
+        .from('notifications')
+        .insert([payload]);
+      if (error) {
+        if (error.code === '42P01') {
+          console.warn('[profile] notifications table missing, skipping friend acceptance notification');
+        } else {
+          console.warn('[profile] failed to insert friend acceptance notification', error);
+        }
+      }
+    }
+
+    async function resolveFriendshipState(viewerId, targetId) {
+      const viewerStr = cleanText(viewerId);
+      const targetStr = cleanText(targetId);
+      if (!viewerStr || !targetStr) {
+        return { state: 'none', relationship: null };
+      }
+      if (viewerStr === targetStr) {
+        return { state: 'self', relationship: null };
+      }
+      const viewer = Number(viewerStr);
+      const target = Number(targetStr);
+      if (Number.isNaN(viewer) || Number.isNaN(target)) {
+        return { state: 'none', relationship: null };
+      }
+
+      const { data, error } = await client
+        .from('user_friends')
+        .select('id, requester_id, addressee_id, status, created_at')
+        .or(`and(requester_id.eq.${viewer},addressee_id.eq.${target}),and(requester_id.eq.${target},addressee_id.eq.${viewer})`)
+        .order('created_at', { ascending: false })
+        .limit(1);
+
+      if (error) throw error;
+
+      const relationship = Array.isArray(data) && data.length ? data[0] : null;
+      if (!relationship) {
+        return { state: 'none', relationship: null };
+      }
+
+      const status = cleanText(relationship.status).toLowerCase();
+      if (status === 'accepted') {
+        return { state: 'friends', relationship };
+      }
+      if (status === 'pending') {
+        if (Number(relationship.requester_id) === viewer) {
+          return { state: 'outgoing', relationship };
+        }
+        if (Number(relationship.addressee_id) === viewer) {
+          return { state: 'incoming', relationship };
+        }
+      }
+
+      return { state: 'none', relationship };
+    }
+
+    function applyFriendshipState(result, context = {}) {
+      if (!friendshipActionsEl) return;
+
+      const { state, relationship } = result || {};
+      const { resolvedName, preferredFirst, targetUserId } = context;
+      const friendlyName = cleanText(preferredFirst) || cleanText(resolvedName) || 'them';
+
+      currentFriendshipRecord = relationship || null;
+
+      if (!targetUserId || state === 'self') {
+        friendshipActionsEl.hidden = true;
+        hideFriendshipButton(friendshipPrimaryBtn);
+        hideFriendshipButton(friendshipSecondaryBtn);
+        return;
+      }
+
+      friendshipActionsEl.hidden = false;
+      const viewerId = currentViewerUserId;
+      const targetId = currentTargetUserId;
+
+      hideFriendshipButton(friendshipSecondaryBtn);
+
+      if (state === 'friends') {
+        if (friendshipStatusEl) friendshipStatusEl.textContent = `You and ${friendlyName} are already friends.`;
+        showFriendshipButton(friendshipPrimaryBtn, {
+          text: `View ${friendlyName}'s friends`,
+          variant: 'ghost',
+          disabled: false,
+          onClick: () => {
+            const suffix = targetId ? `?user_id=${targetId}` : '';
+            window.location.href = `friends.html${suffix}`;
+          }
+        });
+        return;
+      }
+
+      if (state === 'incoming') {
+        if (friendshipStatusEl) friendshipStatusEl.textContent = `${friendlyName} sent you a friend request.`;
+        showFriendshipButton(friendshipPrimaryBtn, {
+          text: 'Accept request',
+          variant: 'primary',
+          disabled: false,
+          onClick: async () => {
+            if (!currentFriendshipRecord?.id || !viewerId) return;
+            showFriendshipButton(friendshipPrimaryBtn, {
+              text: 'Accepting...',
+              variant: 'primary',
+              disabled: true
+            });
+            showFriendshipButton(friendshipSecondaryBtn, {
+              text: 'Decline',
+              variant: 'danger',
+              disabled: true
+            });
+            const { error } = await client
+              .from('user_friends')
+              .update({ status: 'accepted' })
+              .eq('id', currentFriendshipRecord.id)
+              .eq('addressee_id', viewerId);
+            if (error) {
+              console.error('[profile] Failed to accept friend request', error);
+              alert('Could not accept that request. Please try again.');
+              applyFriendshipState({ state: 'incoming', relationship: currentFriendshipRecord }, context);
+              return;
+            }
+            let requesterAuthId = cleanText(context.targetAuthId) || null;
+            let requesterName = context.resolvedName || null;
+            if ((!requesterAuthId || !requesterName) && currentFriendshipRecord?.requester_id) {
+              try {
+                const fallback = await fetchProfileByUserId(currentFriendshipRecord.requester_id);
+                if (fallback) {
+                  requesterAuthId = requesterAuthId || cleanText(fallback.auth_id);
+                  requesterName = requesterName || resolveProfileName(fallback, requesterName || 'A friend');
+                }
+              } catch (lookupError) {
+                console.warn('[profile] unable to resolve requester profile for acceptance notification', lookupError);
+              }
+            }
+            await createFriendAcceptanceNotification({
+              relationshipId: currentFriendshipRecord?.id,
+              requesterAuthId,
+              requesterUserId: currentFriendshipRecord?.requester_id,
+              requesterName,
+              accepterAuthId: currentViewerAuthId || cleanText(lastSessionUser?.id),
+              accepterUserId: viewerId,
+              accepterName: currentViewerDisplayName || resolveProfileName(viewerProfileRecord, 'You')
+            });
+            if (lastSessionUser) {
+              await hydrateProfile(lastSessionUser);
+            } else {
+              await refreshFriendshipUI(viewerId, targetId, context);
+            }
+          }
+        });
+        showFriendshipButton(friendshipSecondaryBtn, {
+          text: 'Decline',
+          variant: 'danger',
+          disabled: false,
+          onClick: async () => {
+            if (!currentFriendshipRecord?.id || !viewerId) return;
+            showFriendshipButton(friendshipSecondaryBtn, {
+              text: 'Declining...',
+              variant: 'danger',
+              disabled: true
+            });
+            if (friendshipPrimaryBtn) friendshipPrimaryBtn.disabled = true;
+            const { error } = await client
+              .from('user_friends')
+              .update({ status: 'declined' })
+              .eq('id', currentFriendshipRecord.id)
+              .eq('addressee_id', viewerId);
+            if (error) {
+              console.error('[profile] Failed to decline friend request', error);
+              alert('Could not decline that request. Please try again.');
+              applyFriendshipState({ state: 'incoming', relationship: currentFriendshipRecord }, context);
+              return;
+            }
+            await refreshFriendshipUI(viewerId, targetId, context);
+          }
+        });
+        return;
+      }
+
+      if (state === 'outgoing') {
+        if (friendshipStatusEl) friendshipStatusEl.textContent = `Waiting on ${friendlyName} to respond.`;
+        showFriendshipButton(friendshipPrimaryBtn, {
+          text: 'View pending requests',
+          variant: 'ghost',
+          disabled: false,
+          onClick: () => { window.location.href = 'pending.html'; }
+        });
+        showFriendshipButton(friendshipSecondaryBtn, {
+          text: 'Cancel request',
+          variant: 'danger',
+          disabled: false,
+          onClick: async () => {
+            if (!currentFriendshipRecord?.id || !viewerId) return;
+            showFriendshipButton(friendshipSecondaryBtn, {
+              text: 'Cancelling...',
+              variant: 'danger',
+              disabled: true
+            });
+            if (friendshipPrimaryBtn) friendshipPrimaryBtn.disabled = true;
+            const { error } = await client
+              .from('user_friends')
+              .delete()
+              .eq('id', currentFriendshipRecord.id)
+              .eq('requester_id', viewerId);
+            if (error) {
+              console.error('[profile] Failed to cancel friend request', error);
+              alert('Could not cancel that request. Please try again.');
+              applyFriendshipState({ state: 'outgoing', relationship: currentFriendshipRecord }, context);
+              return;
+            }
+            await refreshFriendshipUI(viewerId, targetId, context);
+          }
+        });
+        return;
+      }
+
+      if (friendshipStatusEl) friendshipStatusEl.textContent = `${friendlyName} isn't in your crew yet. Send a friend request to connect.`;
+
+      const attachSendHandler = () => {
+        showFriendshipButton(friendshipPrimaryBtn, {
+          text: 'Add friend',
+          variant: 'primary',
+          disabled: false,
+          onClick: async () => {
+            if (!viewerId || !targetId) return;
+            showFriendshipButton(friendshipPrimaryBtn, {
+              text: 'Sending...',
+              variant: 'primary',
+              disabled: true
+            });
+            const { error } = await client
+              .from('user_friends')
+              .insert([{ requester_id: viewerId, addressee_id: targetId, status: 'pending' }]);
+            if (error) {
+              console.error('[profile] Failed to send friend request', error);
+              alert('Could not send that friend request. Please try again.');
+              attachSendHandler();
+              return;
+            }
+            await createFriendRequestNotification({
+              requesterUserId: viewerId,
+              requesterAuthId: currentViewerAuthId || cleanText(lastSessionUser?.id),
+              requesterName: currentViewerDisplayName,
+              addresseeUserId: targetId,
+              addresseeAuthId: context.targetAuthId || currentTargetAuthId,
+              addresseeName: context.resolvedName
+            });
+            await refreshFriendshipUI(viewerId, targetId, context);
+          }
+        });
+        hideFriendshipButton(friendshipSecondaryBtn);
+      };
+
+      attachSendHandler();
+    }
+
+    async function refreshFriendshipUI(viewerId, targetId, context = {}) {
+      if (!friendshipActionsEl) return;
+
+      const viewerStr = cleanText(viewerId);
+      const targetStr = cleanText(targetId);
+
+      if (!viewerStr || !targetStr) {
+        friendshipActionsEl.hidden = true;
+        hideFriendshipButton(friendshipPrimaryBtn);
+        hideFriendshipButton(friendshipSecondaryBtn);
+        currentFriendshipRecord = null;
+        currentTargetUserId = null;
+        return;
+      }
+
+      const viewer = Number(viewerStr);
+      const target = Number(targetStr);
+
+      if (Number.isNaN(viewer) || Number.isNaN(target) || viewer === target) {
+        friendshipActionsEl.hidden = true;
+        hideFriendshipButton(friendshipPrimaryBtn);
+        hideFriendshipButton(friendshipSecondaryBtn);
+        currentFriendshipRecord = null;
+        currentTargetUserId = target;
+        return;
+      }
+
+      currentViewerUserId = viewer;
+      currentTargetUserId = target;
+      if (Object.prototype.hasOwnProperty.call(context, 'targetAuthId')) {
+        const authId = cleanText(context.targetAuthId);
+        currentTargetAuthId = authId || null;
+      }
+      if (Object.prototype.hasOwnProperty.call(context, 'resolvedName')) {
+        const label = cleanText(context.resolvedName);
+        currentTargetDisplayName = label || currentTargetDisplayName;
+      }
+
+      friendshipActionsEl.hidden = false;
+      if (friendshipStatusEl) friendshipStatusEl.textContent = 'Checking connection...';
+      hideFriendshipButton(friendshipPrimaryBtn);
+      hideFriendshipButton(friendshipSecondaryBtn);
+
+      try {
+        const result = await resolveFriendshipState(viewerStr, targetStr);
+        applyFriendshipState(result, { ...context, targetUserId: target });
+      } catch (error) {
+        console.error('[profile] Unable to load friendship status', error);
+        if (friendshipStatusEl) friendshipStatusEl.textContent = 'We could not load your connection status. Try again.';
+        showFriendshipButton(friendshipPrimaryBtn, {
+          text: 'Retry',
+          variant: 'primary',
+          disabled: false,
+          onClick: () => refreshFriendshipUI(viewerStr, targetStr, context)
+        });
+        hideFriendshipButton(friendshipSecondaryBtn);
+      }
+    }
+
+    async function fetchProfileByAuthId(authId) {
+      if (!authId) return null;
+      const { data, error } = await client
+        .from('users')
+        .select('user_id,auth_id,first_name,last_name,username,home_base,night_type,bio,avatar_url')
+        .eq('auth_id', authId)
+        .maybeSingle();
+
+      if (error) {
+        console.error('[profile] Failed to fetch viewer profile', error);
+        return null;
+      }
+
+      return data ?? null;
+    }
+
+    async function fetchProfileByUserId(userId) {
+      if (!userId) return null;
+      const { data, error } = await client
+        .from('users')
+        .select('user_id,auth_id,first_name,last_name,username,home_base,night_type,bio,avatar_url')
+        .eq('user_id', userId)
+        .maybeSingle();
+
+      if (error) {
+        console.error('[profile] Failed to fetch profile by id', error);
+        return null;
+      }
+
+      return data ?? null;
+    }
+
+    function applyProfileToUI(record, { isSelfView, sessionUser }) {
+      const profile = record || {};
+      const nameParts = [
+        cleanText(profile.first_name),
+        cleanText(profile.last_name)
+      ].filter(Boolean);
+      const nameFromProfile = nameParts.join(' ').trim();
+      const fallbackFromMetadata = isSelfView ? cleanText(sessionUser?.user_metadata?.full_name) : '';
+      const fallbackFromEmail = isSelfView ? cleanText(sessionUser?.email?.split('@')?.[0]) : '';
+      const fallbackName = isSelfView ? 'Your name' : 'Happi Hour friend';
+      const resolvedName = nameFromProfile || fallbackFromMetadata || fallbackFromEmail || fallbackName;
+      const preferredFirst = nameParts[0] || resolvedName.split(' ')[0] || '';
+
+      if (profileNameEl) profileNameEl.textContent = resolvedName;
+      if (pageTitleEl) {
+        pageTitleEl.textContent = isSelfView
+          ? 'Happi Hour | Your Profile'
+          : `Happi Hour | ${resolvedName}`;
+      }
+
+      toggleSelfVisibility(isSelfView);
+
+      const displayHandle = decorateHandle(profile.username);
+      const displayFallback = isSelfView ? 'Add a display name' : 'No display name yet';
+      setField('profile-display', displayHandle, displayFallback);
+
+      const homeBaseRaw = cleanText(profile.home_base);
+      const resolvedHomeBase = homeBaseRaw ? (HOME_BASE_LABELS[homeBaseRaw] || homeBaseRaw) : '';
+      const homeFallback = isSelfView ? HOME_BASE_LABELS[DEFAULT_HOME_BASE] : 'Not shared yet';
+      setField('profile-home-base', resolvedHomeBase, homeFallback, { treatFallbackAsValue: isSelfView });
+
+      const nightFallback = isSelfView ? 'Tell us what kind of night you love' : 'Not shared yet';
+      setField('profile-night', profile.night_type, nightFallback);
+
+      const bioFallback = isSelfView ? 'Share a quick bio so friends know your vibe.' : 'No bio shared yet.';
+      setField('profile-bio', profile.bio, bioFallback);
+
+      const avatarUrl = cleanText(profile.avatar_url) || (isSelfView ? cleanText(sessionUser?.user_metadata?.avatar_url) : '');
+      updateAvatarDisplay(resolvedName, avatarUrl);
+
+      return { resolvedName, preferredFirst };
+    }
+
+    async function fetchFriendCount(userId) {
+      if (!userId) return 0;
+      const { count, error } = await client
+        .from('user_friends')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'accepted')
+        .or(`requester_id.eq.${userId},addressee_id.eq.${userId}`);
+
+      if (error) {
+        console.error('[profile] Unable to count friends', error);
+        return 0;
+      }
+
+      return count || 0;
+    }
+
+    async function fetchPendingCounts(userId) {
+      if (!userId) return { incoming: 0, outgoing: 0 };
+      const [incomingRes, outgoingRes] = await Promise.all([
+        client
+          .from('user_friends')
+          .select('id', { count: 'exact', head: true })
+          .eq('addressee_id', userId)
+          .eq('status', 'pending'),
+        client
+          .from('user_friends')
+          .select('id', { count: 'exact', head: true })
+          .eq('requester_id', userId)
+          .eq('status', 'pending')
+      ]);
+
+      const incoming = incomingRes?.error ? 0 : incomingRes.count || 0;
+      const outgoing = outgoingRes?.error ? 0 : outgoingRes.count || 0;
+
+      if (incomingRes?.error) console.error('[profile] Unable to count incoming requests', incomingRes.error);
+      if (outgoingRes?.error) console.error('[profile] Unable to count outgoing requests', outgoingRes.error);
+
+      return { incoming, outgoing };
+    }
+
+    function updateFriendCounters(metrics, context) {
+      const { totalFriends, incoming = 0, outgoing = 0 } = metrics;
+      const pendingTotal = incoming + outgoing;
+      const { isSelfView, userId, resolvedName, preferredFirst } = context;
+
+      const linkSuffix = userId ? `?user_id=${userId}` : '';
+
+      if (friendsCountEl) friendsCountEl.textContent = String(totalFriends);
+
+      if (friendsLinkEl) {
+        friendsLinkEl.href = `friends.html${linkSuffix}`;
+        const label = isSelfView
+          ? `View all ${totalFriends} friend${totalFriends === 1 ? '' : 's'}`
+          : `View all ${totalFriends} of ${resolvedName}'s friends`;
+        friendsLinkEl.setAttribute('aria-label', label);
+        friendsLinkEl.title = label;
+      }
+
+      if (pendingLinkEl) {
+        if (isSelfView) {
+          pendingLinkEl.style.removeProperty('display');
+          if (pendingCountEl) pendingCountEl.textContent = String(pendingTotal);
+          const pendingLabel = pendingTotal
+            ? `Pending requests: ${incoming} incoming, ${outgoing} outgoing`
+            : 'No pending requests';
+          pendingLinkEl.setAttribute('aria-label', pendingLabel);
+          pendingLinkEl.title = pendingLabel;
+          pendingLinkEl.classList.toggle('has-pending', pendingTotal > 0);
+        } else {
+          pendingLinkEl.style.display = 'none';
+        }
+      }
+    }
+
+    function renderArcadeLeaderboard(entries, viewerEntry, fallbackName = 'You') {
+      if (!leaderboardSectionEl) return;
+      if (!leaderboardListEl || !leaderboardEmptyEl) return;
+      leaderboardListEl.innerHTML = '';
+      let viewerWins = 0;
+      let viewerLabel = fallbackName || 'You';
+      let viewerInTop = false;
+
+      if (!Array.isArray(entries) || !entries.length) {
+        leaderboardListEl.hidden = true;
+        leaderboardEmptyEl.hidden = false;
+        if (leaderboardYouEl) {
+          leaderboardYouEl.hidden = false;
+          leaderboardYouEl.textContent = `${viewerLabel === 'You' ? 'You' : viewerLabel} haven't recorded any arcade wins yet. Challenge a friend to claim the top spot.`;
+        }
+        leaderboardSectionEl.hidden = false;
+        return;
+      }
+
+      leaderboardEmptyEl.hidden = true;
+      leaderboardListEl.hidden = false;
+      entries.forEach((entry, index) => {
+        const wins = Number(entry.wins) || 0;
+        const authId = cleanText(entry.auth_id);
+        const name = cleanText(entry.winner_name) || 'Player';
+        const li = document.createElement('li');
+        li.className = 'leaderboard-item';
+
+        const rankEl = document.createElement('span');
+        rankEl.className = 'leaderboard-rank';
+        rankEl.textContent = `#${index + 1}`;
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'leaderboard-name';
+        nameEl.textContent = name;
+
+        const winsEl = document.createElement('span');
+        winsEl.className = 'leaderboard-wins';
+        winsEl.textContent = `${wins} win${wins === 1 ? '' : 's'}`;
+
+        if (viewerEntry && authId && cleanText(viewerEntry.auth_id) === authId) {
+          li.classList.add('you');
+          viewerWins = Number(viewerEntry.wins) || wins;
+          viewerLabel = cleanText(viewerEntry.winner_name) || viewerLabel;
+          viewerInTop = true;
+        }
+
+        li.append(rankEl, nameEl, winsEl);
+        leaderboardListEl.appendChild(li);
+      });
+
+      if (viewerEntry && !viewerInTop) {
+        viewerWins = Number(viewerEntry.wins) || viewerWins;
+        viewerLabel = cleanText(viewerEntry.winner_name) || viewerLabel;
+      }
+
+      if (leaderboardYouEl) {
+        leaderboardYouEl.hidden = false;
+        if (viewerWins > 0) {
+          const label = viewerLabel === fallbackName ? 'You' : viewerLabel;
+          const summary = viewerInTop
+            ? `${label} ${viewerWins === 1 ? 'have' : 'has'} ${viewerWins} arcade win${viewerWins === 1 ? '' : 's'} and is on the leaderboard.`
+            : `${label} ${viewerWins === 1 ? 'have' : 'has'} ${viewerWins} arcade win${viewerWins === 1 ? '' : 's'}. Keep playing to climb the leaderboard.`;
+          leaderboardYouEl.textContent = summary;
+        } else {
+          const label = viewerLabel === fallbackName ? 'You' : viewerLabel;
+          leaderboardYouEl.textContent = `${label} haven't recorded any arcade wins yet. Challenge friends from the Friends tab to get started.`;
+        }
+      }
+
+      leaderboardSectionEl.hidden = false;
+    }
+
+    async function loadArcadeLeaderboard(viewerAuthId, fallbackName = 'You') {
+      if (!leaderboardListEl || !leaderboardEmptyEl) return;
+      try {
+        const { data, error } = await client
+          .from('game_leaderboard')
+          .select('auth_id, winner_name, wins')
+          .eq('game', 'pong')
+          .order('wins', { ascending: false })
+          .limit(10);
+
+        if (error) throw error;
+
+        const entries = Array.isArray(data) ? data : [];
+        let viewerEntry = null;
+        const viewerAuthClean = cleanText(viewerAuthId);
+
+        if (viewerAuthClean) {
+          viewerEntry = entries.find((entry) => cleanText(entry.auth_id) === viewerAuthClean) || null;
+          if (!viewerEntry) {
+            const { data: selfData, error: selfError } = await client
+              .from('game_leaderboard')
+              .select('auth_id, winner_name, wins')
+              .eq('game', 'pong')
+              .eq('auth_id', viewerAuthClean)
+              .maybeSingle();
+            if (!selfError && selfData) {
+              viewerEntry = selfData;
+            }
+          }
+        }
+
+        renderArcadeLeaderboard(entries, viewerEntry, fallbackName);
+      } catch (error) {
+        console.error('[profile] failed to load arcade leaderboard', error);
+        if (leaderboardListEl) leaderboardListEl.hidden = true;
+        if (leaderboardEmptyEl) {
+          leaderboardEmptyEl.hidden = false;
+          leaderboardEmptyEl.textContent = 'We could not load the leaderboard. Try refreshing.';
+        }
+        if (leaderboardYouEl) leaderboardYouEl.hidden = true;
+        if (leaderboardSectionEl) leaderboardSectionEl.hidden = false;
+      }
+    }
+
+    async function hydrateProfile(sessionUser) {
+      try {
+        lastSessionUser = sessionUser;
+        currentViewerAuthId = cleanText(sessionUser?.id) || null;
+        if (friendshipActionsEl) friendshipActionsEl.hidden = true;
+        hideFriendshipButton(friendshipPrimaryBtn);
+        hideFriendshipButton(friendshipSecondaryBtn);
+
+        viewerProfileRecord = await fetchProfileByAuthId(sessionUser.id);
+        currentViewerDisplayName = resolveProfileName(
+          viewerProfileRecord,
+          cleanText(sessionUser?.user_metadata?.full_name) ||
+            cleanText(sessionUser?.email?.split('@')?.[0]) ||
+            'You'
+        );
+        const params = new URLSearchParams(window.location.search);
+        const requestedUserId = cleanText(params.get('user_id'));
+        let isSelfView = true;
+        let targetProfile = viewerProfileRecord;
+
+        const viewerUserId = cleanText(viewerProfileRecord?.user_id);
+        if (requestedUserId && requestedUserId !== viewerUserId) {
+          const fetched = await fetchProfileByUserId(requestedUserId);
+          if (fetched) {
+            targetProfile = fetched;
+            isSelfView = false;
+          } else {
+            console.warn(`[profile] No profile found for user_id=${requestedUserId}`);
+          }
+        }
+
+        activeProfileRecord = targetProfile;
+        const nameInfo = applyProfileToUI(targetProfile, { isSelfView, sessionUser });
+
+        const friendCountPromise = fetchFriendCount(targetProfile?.user_id);
+        const pendingPromise = isSelfView
+          ? fetchPendingCounts(targetProfile?.user_id)
+          : Promise.resolve({ incoming: 0, outgoing: 0 });
+        const [friendTotal, pendingCounts] = await Promise.all([friendCountPromise, pendingPromise]);
+
+        updateFriendCounters(
+          { totalFriends: friendTotal, incoming: pendingCounts.incoming, outgoing: pendingCounts.outgoing },
+          { isSelfView, userId: targetProfile?.user_id, resolvedName: nameInfo.resolvedName, preferredFirst: nameInfo.preferredFirst }
+        );
+
+        currentTargetAuthId = isSelfView
+          ? currentViewerAuthId
+          : cleanText(targetProfile?.auth_id) || null;
+        currentTargetDisplayName = nameInfo.resolvedName || currentTargetDisplayName;
+
+        await refreshFriendshipUI(viewerUserId, targetProfile?.user_id, {
+          resolvedName: nameInfo.resolvedName,
+          preferredFirst: nameInfo.preferredFirst,
+          targetAuthId: targetProfile?.auth_id
+        });
+
+        await loadArcadeLeaderboard(currentViewerAuthId, currentViewerDisplayName);
+      } catch (error) {
+        console.error('[profile] Unexpected error hydrating profile', error);
+        updateFriendCounters({ totalFriends: 0, incoming: 0, outgoing: 0 }, { isSelfView: true, userId: null, resolvedName: 'You', preferredFirst: 'You' });
+        if (friendshipActionsEl) {
+          friendshipActionsEl.hidden = true;
+        }
+        hideFriendshipButton(friendshipPrimaryBtn);
+        hideFriendshipButton(friendshipSecondaryBtn);
+      }
+    }
+
+    client.auth.onAuthStateChange((event, session) => {
+      if (!session?.user) {
+        window.location.href = 'auth.html';
+      } else {
+        hydrateProfile(session.user);
+      }
+    });
+
+    (async () => {
+      const { data: { session } } = await client.auth.getSession();
+      if (session?.user) {
+        hydrateProfile(session.user);
+      } else {
+        window.location.href = 'auth.html';
+      }
+    })();
+
+    if (signoutBtn) {
+      signoutBtn.addEventListener('click', async () => {
+        const { error } = await client.auth.signOut();
+        if (error) {
+          console.error('Sign out failed:', error.message);
+          alert('Could not sign out. Please try again.');
+          return;
+        }
+        window.location.href = 'auth.html';
+      });
+    }
+
+    if (editProfileBtn) {
+      editProfileBtn.addEventListener('click', () => {
+        window.location.href = 'profile-edit.html';
+      });
+    }
+  </script>
+  <script type="module" src="scripts/require-auth.js"></script>
+  <script type="module" src="scripts/nav-auth.js"></script>
+</body>
+</html>
+
+
+

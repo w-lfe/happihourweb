@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Account Error · Happi Hour</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/happi-hour-logo-transparent.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/happi-hour-logo-transparent.png">
+  <link rel="apple-touch-icon" href="assets/happi-hour-logo-transparent.png">
+  <!-- Theme aligned with auth.html / happi-hour.html -->
+  <style>
+    :root {
+      --amber: #f7c440;
+      --amber-deep: #f59b1a;
+      --foam: #fef4d9;
+      --coffee: #32180d;
+      --espresso: #1c0d06;
+      --tan: #f2ddb7;
+      --off-white: #fff9ed;
+      --success: #5cc18c;
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--off-white);
+      background: radial-gradient(circle at top left, #573019, var(--espresso));
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== Header ===== */
+    header { padding: 24px clamp(24px, 6vw, 72px) 16px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .brand {
+      display: flex; align-items: center; gap: 16px;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .brand-logo {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(255, 249, 237, 0.92), rgba(255, 249, 237, 0.6));
+      box-shadow: 0 10px 24px rgba(28, 13, 6, 0.35);
+      display: grid; place-items: center; padding: 6px;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; }
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-links .nav-link-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 249, 237, 0.12);
+  border: 1px solid rgba(255, 249, 237, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 249, 237, 0.85);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
+  text-decoration: none;
+  position: relative;
+  padding: 0;
+  border-bottom: none;
+  line-height: 0;
+}
+.nav-links .nav-link-icon:hover,
+.nav-links .nav-link-icon:focus-visible,
+.nav-links .nav-link-icon.active {
+  background: rgba(247, 196, 64, 0.24);
+  border-color: var(--amber, #f7c440);
+  color: var(--espresso, #1c0d06);
+  transform: translateY(-2px);
+}
+.nav-icon-svg {
+  width: 22px;
+  height: 22px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+    .nav-links a { padding-bottom: 6px; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
+    .nav-links a:hover, .nav-links a:focus { border-color: var(--amber); color: var(--amber); }
+    .cta-group { display: flex; gap: 12px; }
+
+    .btn {
+      border: none; border-radius: 999px; padding: 10px 22px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--amber-deep));
+      color: var(--espresso);
+      box-shadow: 0 8px 16px rgba(245, 155, 26, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      background: rgba(255, 249, 237, 0.14);
+      color: var(--off-white);
+      border: 1px solid rgba(255, 249, 237, 0.3);
+    }
+    .btn-ghost:hover {
+      background: rgba(247, 196, 64, 0.24);
+      color: var(--espresso);
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    /* ===== Layout ===== */
+    .wrap {
+      padding: 24px clamp(24px, 6vw, 72px) 48px;
+      display: grid; gap: 28px;
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(255, 249, 237, 0.06);
+      border: 1px solid rgba(255, 249, 237, 0.1);
+      border-radius: 24px;
+      padding: clamp(18px, 4vw, 28px);
+      display: grid; gap: 18px;
+    }
+    h1 { margin: 0; font-size: clamp(1.8rem, 4.5vw, 2.2rem); line-height: 1.1; }
+    p.sub { color: var(--tan); margin: 0; }
+
+    .error-card {
+      display: grid; gap: 10px;
+      background: rgba(255, 107, 107, 0.12);
+      border: 1px solid rgba(255, 107, 107, 0.45);
+      color: var(--off-white);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .error-top {
+      display:flex; align-items:center; gap:12px; font-weight:700;
+      font-size:1rem;
+    }
+    .error-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      padding: 4px 8px;
+      color: #ffd3d3;
+    }
+    details {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    details > summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--tan);
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker { display: none; }
+    pre {
+      margin: 8px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #ffe6e6;
+    }
+
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .hint { color: var(--tan); font-size: .9rem; }
+    footer {
+      padding: 24px clamp(24px, 6vw, 72px) 48px;
+      color: rgba(255, 249, 237, 0.6);
+      font-size: 0.85rem;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    }
+  
+    @media (max-width:680px){
+      header{padding:20px 18px 12px;}
+      .nav{flex-direction:column;align-items:flex-start;gap:16px;}
+      .nav-links{width:100%;flex-wrap:wrap;gap:12px;}
+      .nav-links a{display:inline-flex;align-items:center;}
+      .cta-group{width:100%;display:flex;gap:10px;}
+      .cta-group .btn{flex:1;text-align:center;}
+    }
+
+</style>
+  <script src="scripts/theme.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="happi-hour.html">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="assets/happi-hour-logo-transparent.png" alt="">
+        </span>
+        Happi Hour
+      </a>
+            <div class="nav-links">
+        <a class="nav-link-icon" href="happi-hour.html" aria-label="Deals">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5V6a2 2 0 0 0-2-2h-5.5a2 2 0 0 0-1.414.586l-7.5 7.5a2 2 0 0 0 0 2.828l4.5 4.5a2 2 0 0 0 2.828 0l7.5-7.5A2 2 0 0 0 21 11.5Z"></path>
+          <path d="M16 8h.01"></path>
+        </svg>
+          <span class="sr-only">Deals</span>
+        </a>
+
+        </a>
+        <a class="nav-link-icon" href="shop.html" aria-label="Shop">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"></path>
+          <path d="M6 7h12"></path>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+        </svg>
+          <span class="sr-only">Shop</span>
+        </a>
+
+                <a class="nav-link-icon" href="notifications.html" aria-label="Notifications">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="sr-only">Notifications</span>
+        </a>
+      </div>
+
+      <div class="cta-group" id="nav-auth-slot">
+        <a class="btn btn-primary" href="auth.html">Sign In</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Content -->
+  <main class="wrap">
+    <section class="panel">
+      <div>
+        <h1>Oops — we couldn’t complete that</h1>
+        <p class="sub">Here’s what went wrong and how to fix it.</p>
+      </div>
+
+      <div class="error-card">
+        <div class="error-top">
+          <div style="font-size:1.25rem">⚠️</div>
+          <div id="error-title">Something went wrong</div>
+          <span id="error-code" class="error-code" style="display:none;"></span>
+        </div>
+        <div id="error-message"></div>
+
+        <details>
+          <summary>Technical details</summary>
+          <pre id="error-details">(none)</pre>
+        </details>
+      </div>
+
+      <div class="actions">
+        <button id="retry-btn" class="btn btn-primary" type="button">Try again</button>
+        <a class="btn btn-ghost" href="auth.html">Return to login</a>
+        <a class="btn btn-ghost" href="happi-hour.html">Go to home</a>
+        <a id="support-link" class="btn btn-ghost" href="support.html">Contact support</a>
+        <button id="copy-btn" class="btn btn-ghost" type="button">Copy error details</button>
+      </div>
+
+      <p class="hint">Common fixes: check your email confirmation link, try signing in instead of signing up if the account already exists, or reset your password.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2025 Happi Hour</span>
+    <span>Made for the nightlife folks who love a good deal.</span>
+    <a href="support.html">Support</a>
+</footer>
+
+  <script>
+    // Read error details from query params: ?msg=...&code=...&next=...
+    const params = new URLSearchParams(location.search);
+    const msg  = params.get('msg')  || '';
+    const code = params.get('code') || '';
+    const next = params.get('next') || '';
+
+    // Friendly title/message mapping for common Supabase/Auth cases
+    function friendlyFromMessage(message) {
+      const m = (message || '').toLowerCase();
+      if (m.includes('registered'))   return 'This email is already registered. Try signing in instead.';
+      if (m.includes('invalid login') || m.includes('invalid email or password')) return 'Invalid email or password.';
+      if (m.includes('email not confirmed') || m.includes('confirm')) return 'Please confirm your email, then try again.';
+      if (m.includes('rate limit'))   return 'Too many attempts — please wait a minute and try again.';
+      if (m.includes('network'))      return 'Network error — check your connection and retry.';
+      return message || 'Unknown error';
+    }
+
+    // Populate UI
+    const errorTitleEl   = document.getElementById('error-title');
+    const errorMessageEl = document.getElementById('error-message');
+    const errorCodeEl    = document.getElementById('error-code');
+    const errorDetailsEl = document.getElementById('error-details');
+
+    errorTitleEl.textContent = 'Action blocked';
+    errorMessageEl.textContent = friendlyFromMessage(msg);
+    if (code) {
+      errorCodeEl.textContent = code;
+      errorCodeEl.style.display = 'inline-block';
+    }
+
+    const details = {
+      path: location.pathname + location.search,
+      code: code || null,
+      message: msg || null,
+      userAgent: navigator.userAgent,
+      time: new Date().toISOString()
+    };
+    errorDetailsEl.textContent = JSON.stringify(details, null, 2);
+
+    // Buttons
+    document.getElementById('retry-btn')?.addEventListener('click', () => {
+      if (next)      location.href = next;
+      else if (history.length > 1) history.back();
+      else           location.href = 'auth.html';
+    });
+
+    document.getElementById('copy-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(errorDetailsEl.textContent);
+        const original = document.getElementById('copy-btn').textContent;
+        document.getElementById('copy-btn').textContent = 'Copied!';
+        setTimeout(() => document.getElementById('copy-btn').textContent = original, 1000);
+      } catch {}
+    });
+
+    // Build mailto for support link with details
+    const support = document.getElementById('support-link');
+    const subject = encodeURIComponent(`Account error${code ? ` (${code})` : ''}`);
+    const body = encodeURIComponent(
+`Hi Happi Hour team,
+
+I ran into an error while performing an account action.
+
+Message: ${msg || '(none provided)'}
+Code: ${code || '(none)'}
+Page: ${location.href}
+User-Agent: ${navigator.userAgent}
+Time: ${details.time}
+
+Steps to reproduce:
+1.
+2.
+3.
+
+Thanks!`);
+    support.href = `mailto:happihourapp@gmail.com?subject=${subject}&body=${body}`;
+  </script>
+  <script type="module" src="scripts/nav-auth.js"></script>
+</body>
+</html>
+
+
+
+
+

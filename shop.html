@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/happi-hour-logo-transparent.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/happi-hour-logo-transparent.png">
+  <link rel="apple-touch-icon" href="assets/happi-hour-logo-transparent.png">
+  <title>Happi Hour | Shop</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --amber: #f7c440;
+      --amber-deep: #f59b1a;
+      --foam: #fef4d9;
+      --coffee: #32180d;
+      --espresso: #140a05;
+      --tan: #f2ddb7;
+      --off-white: #fff9ed;
+
+      --container-w: 1200px;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --shadow-1: 0 10px 24px rgba(20, 10, 5, 0.25);
+      --shadow-2: 0 24px 60px rgba(12, 6, 3, 0.35);
+      --border: 1px solid rgba(255, 249, 237, 0.14);
+      --panel: rgba(255, 249, 237, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--off-white);
+      background:
+        radial-gradient(1200px 800px at 10% 0%, #673a1e, transparent 60%),
+        radial-gradient(1400px 900px at 100% 0%, #3a200f, transparent 55%),
+        linear-gradient(180deg, #2a170d, var(--espresso));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Header / Nav */
+    header {
+      padding: 20px clamp(20px, 6vw, 48px);
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(1.1) blur(6px);
+      background: linear-gradient(180deg, rgba(20,10,5,0.75), rgba(20,10,5,0.35));
+      border-bottom: 1px solid rgba(255, 249, 237, 0.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: var(--container-w); margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand-logo { width: 48px; height: 48px; border-radius: 14px; background: radial-gradient(circle at 40% 20%, rgba(255, 249, 237, 0.95), rgba(255, 249, 237, 0.6)); box-shadow: var(--shadow-1); display: grid; place-items: center; padding: 6px; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+    .nav-links { display: flex; gap: 16px; font-size: 0.95rem; }
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-links .nav-link-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 249, 237, 0.12);
+  border: 1px solid rgba(255, 249, 237, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 249, 237, 0.85);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
+  text-decoration: none;
+}
+.nav-links .nav-link-icon:hover,
+.nav-links .nav-link-icon:focus-visible,
+.nav-links .nav-link-icon.active {
+  background: rgba(247, 196, 64, 0.24);
+  border-color: var(--amber, #f7c440);
+  color: var(--espresso, #1c0d06);
+  transform: translateY(-2px);
+}
+.nav-icon-svg {
+  width: 22px;
+  height: 22px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+    .nav-links a { padding-bottom: 6px; border-bottom: 2px solid transparent; opacity: 0.9; transition: border-color .2s, color .2s, opacity .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { border-color: var(--amber); color: var(--amber); opacity: 1; outline: none; }
+
+    .btn {
+      border: none; border-radius: 999px; padding: 10px 20px;
+      font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em;
+      cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .btn-primary { background: linear-gradient(135deg, var(--amber), var(--amber-deep)); color: #1b0e06; box-shadow: 0 10px 22px rgba(245, 155, 26, 0.28); }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--off-white); border: 1px solid rgba(255, 249, 237, 0.35); }
+    .btn-ghost:hover, .btn-ghost:focus-visible { color: var(--amber); border-color: var(--amber); }
+
+    /* Main layout */
+    main { flex: 1; padding: clamp(24px, 5vw, 64px); }
+    .container { max-width: var(--container-w); margin: 0 auto; display: grid; gap: clamp(24px, 3vw, 40px); }
+
+    .shop-hero {
+      display: grid; gap: 16px; text-align: center;
+      background: var(--panel); border: var(--border); border-radius: var(--radius-xl);
+      padding: clamp(20px, 5vw, 56px); box-shadow: var(--shadow-2);
+    }
+    .shop-hero h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -0.01em; }
+    .shop-hero p { margin: 0; color: var(--tan); max-width: 680px; justify-self: center; }
+    .cta-row { display: inline-flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; justify-content: center; }
+
+    .events-panel {
+      display: grid;
+      gap: 18px;
+      padding: clamp(20px, 5vw, 48px);
+      background: rgba(255, 249, 237, 0.06);
+      border: 1px solid rgba(255, 249, 237, 0.14);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-2);
+    }
+    .events-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .events-header h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+    }
+    .events-sub {
+      margin: 0;
+      color: rgba(255, 249, 237, 0.78);
+      font-size: 0.95rem;
+    }
+    .events-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .event-card {
+      background: rgba(255, 249, 237, 0.08);
+      border: 1px solid rgba(255, 249, 237, 0.16);
+      border-radius: 20px;
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+      box-shadow: var(--shadow-1);
+    }
+    .event-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: rgba(255, 249, 237, 0.7);
+    }
+    .event-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .events-locked {
+      padding: 20px;
+      border: 1px dashed rgba(255, 249, 237, 0.2);
+      border-radius: 18px;
+      display: grid;
+      gap: 12px;
+      place-items: start;
+      background: rgba(255, 249, 237, 0.04);
+    }
+    .events-locked p {
+      margin: 0;
+      color: rgba(255, 249, 237, 0.78);
+    }
+
+    .printful-section {
+      display: grid; gap: 18px;
+      padding: clamp(16px, 4vw, 40px); background: var(--panel); border: var(--border);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow-2);
+    }
+    .printful-intro { display: grid; gap: 6px; text-align: center; max-width: 680px; margin: 0 auto; }
+    .printful-intro p { margin: 0; color: rgba(255, 249, 237, 0.78); }
+
+    /* Link-out block styled like a native card */
+    .external-store {
+      display: grid; gap: 14px; place-items: center;
+      padding: clamp(18px, 3vw, 28px);
+      background: rgba(255, 249, 237, 0.06);
+      border: 1px solid rgba(255, 249, 237, 0.14);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-1);
+      text-align: center;
+    }
+    .external-store small { color: rgba(255, 249, 237, 0.72); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(247, 196, 64, 0.14);
+      border: 1px solid rgba(247, 196, 64, 0.35);
+      color: var(--foam);
+      font-size: 0.85rem; font-weight: 600;
+    }
+
+    footer {
+      padding: 20px clamp(20px, 6vw, 48px) 36px;
+      color: rgba(255, 249, 237, 0.7);
+      font-size: 0.9rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      border-top: 1px solid rgba(255, 249, 237, 0.06);
+      background: linear-gradient(180deg, rgba(20,10,5,0.35), rgba(20,10,5,0.6));
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 700px) {
+      .nav { flex-direction: column; align-items: stretch; gap: 12px; }
+      .nav-links { justify-content: space-between; }
+      .brand { align-self: center; }
+    }
+  
+    @media (max-width:680px){
+      header{padding:20px 18px 12px;}
+      .nav{flex-direction:column;align-items:flex-start;gap:16px;}
+      .nav-links{width:100%;flex-wrap:wrap;gap:12px;}
+      .nav-links a{display:inline-flex;align-items:center;}
+      .cta-group{width:100%;display:flex;gap:10px;}
+      .cta-group .btn{flex:1;text-align:center;}
+    }
+
+</style>
+  <script src="scripts/theme.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="happi-hour.html">
+        <span class="brand-logo" aria-hidden="true"><img src="assets/happi-hour-logo-transparent.png" alt=""></span>
+        Happi Hour
+      </a>
+
+                  <div class="nav-links">
+        <a class="nav-link-icon" href="happi-hour.html" aria-label="Deals">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5V6a2 2 0 0 0-2-2h-5.5a2 2 0 0 0-1.414.586l-7.5 7.5a2 2 0 0 0 0 2.828l4.5 4.5a2 2 0 0 0 2.828 0l7.5-7.5A2 2 0 0 0 21 11.5Z"></path>
+          <path d="M16 8h.01"></path>
+        </svg>
+          <span class="sr-only">Deals</span>
+        </a>
+
+        <a class="nav-link-icon active" href="shop.html" aria-label="Shop">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"></path>
+          <path d="M6 7h12"></path>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+        </svg>
+          <span class="sr-only">Shop</span>
+        </a>
+
+                <a class="nav-link-icon" href="notifications.html" aria-label="Notifications">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="sr-only">Notifications</span>
+        </a>
+      </div>
+
+      <div class="cta-group" id="nav-auth-slot">
+        <a class="btn btn-primary" href="auth.html">Sign In</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="shop-hero">
+        <h1>Happi Hour Shop</h1>
+        <p>Rep the vibe IRL. Score limited-run tees, glassware, and packs that keep the crew fueled between happy hours.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#printful-shop">Browse products</a>
+          <a class="btn btn-ghost" href="#printful-shop">See latest drops</a>
+        </div>
+      </section>
+
+            <section class="events-panel" aria-labelledby="events-title">
+        <div class="events-header">
+          <h2 id="events-title">Exclusive Events</h2>
+          <p class="events-sub">Digital tickets, RSVPs, and member events are coming soon.</p>
+        </div>
+        <div id="events-signed-out" class="events-locked">
+          <p>Sign in to unlock upcoming events and claim digital tickets.</p>
+          <a class="btn btn-primary" href="auth.html">Sign In</a>
+        </div>
+        <div id="events-signed-in" class="events-locked" hidden>
+          <p>We’re lining up our first drop for members. Check back soon.</p>
+        </div>
+      </section>
+
+      <section id="printful-shop" class="printful-section" aria-label="Happi Hour Printful shop">
+        <div class="printful-intro">
+          <h2>Shop the Collection</h2>
+          <p>Powered by Printful. Explore fresh gear and have it made to order.</p>
+        </div>
+
+        <!-- Link-out card (embedding is blocked by Printful security headers) -->
+        <div class="external-store">
+          <span class="badge" aria-hidden="true">🔒 Secure Checkout by Printful</span>
+          <p style="margin:0;">Our shop opens in a new tab so checkout stays fast and secure.</p>
+          <a class="btn btn-primary" href="https://happihourshop.printful.me/" target="_blank" rel="noopener">Open Happi Hour Store</a>
+          <small>Having trouble? Copy & paste: <code>https://happihourshop.printful.me/</code></small>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2025 Happi Hour</span>
+    <span>Made for the nightlife folks who love a good deal.</span>
+    <a href="support.html">Support</a>
+</footer>
+  <script type="module">
+    const signedOut = document.getElementById('events-signed-out');
+    const signedIn = document.getElementById('events-signed-in');
+    const navSlot = document.getElementById('nav-auth-slot');
+
+    const showState = (isAuthed) => {
+      if (signedOut) signedOut.hidden = !!isAuthed;
+      if (signedIn) signedIn.hidden = !isAuthed;
+    };
+
+    const evaluateState = () => {
+      const avatar = navSlot?.querySelector('.nav-avatar');
+      showState(Boolean(avatar));
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      evaluateState();
+      if (navSlot) {
+        const observer = new MutationObserver(() => evaluateState());
+        observer.observe(navSlot, { childList: true, subtree: true });
+      }
+    });
+  </script>
+  <script type="module" src="scripts/require-auth.js"></script>
+  <script type="module" src="scripts/nav-auth.js"></script>
+</body>
+</html>
+
+
+
+

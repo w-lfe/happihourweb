@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Account created · Happi Hour</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/happi-hour-logo-transparent.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/happi-hour-logo-transparent.png">
+  <link rel="apple-touch-icon" href="assets/happi-hour-logo-transparent.png">
+  <!-- Theme aligned with happi-hour.html / auth.html -->
+  <style>
+    :root {
+      --amber: #f7c440;
+      --amber-deep: #f59b1a;
+      --foam: #fef4d9;
+      --coffee: #32180d;
+      --espresso: #1c0d06;
+      --tan: #f2ddb7;
+      --off-white: #fff9ed;
+      --success: #5cc18c;
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--off-white);
+      background: radial-gradient(circle at top left, #573019, var(--espresso));
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== Header (shared) ===== */
+    header { padding: 24px clamp(24px, 6vw, 72px) 16px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .brand { display: flex; align-items: center; gap: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand-logo {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(255, 249, 237, 0.92), rgba(255, 249, 237, 0.6));
+      box-shadow: 0 10px 24px rgba(28, 13, 6, 0.35);
+      display: grid; place-items: center; padding: 6px;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; }
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-links .nav-link-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 249, 237, 0.12);
+  border: 1px solid rgba(255, 249, 237, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 249, 237, 0.85);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
+  text-decoration: none;
+  position: relative;
+  padding: 0;
+  border-bottom: none;
+  line-height: 0;
+}
+.nav-links .nav-link-icon:hover,
+.nav-links .nav-link-icon:focus-visible,
+.nav-links .nav-link-icon.active {
+  background: rgba(247, 196, 64, 0.24);
+  border-color: var(--amber, #f7c440);
+  color: var(--espresso, #1c0d06);
+  transform: translateY(-2px);
+}
+.nav-icon-svg {
+  width: 22px;
+  height: 22px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+    .nav-links a { padding-bottom: 6px; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
+    .nav-links a:hover, .nav-links a:focus { border-color: var(--amber); color: var(--amber); }
+
+    /* ===== Card layout ===== */
+    main { display: grid; place-items: center; padding: 24px; }
+    .card {
+      width: min(720px, 100%);
+      background: rgba(255, 249, 237, 0.06);
+      border: 1px solid rgba(255, 249, 237, 0.1);
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 36px);
+      box-shadow: 0 18px 48px rgba(12, 6, 3, 0.35);
+      display: grid; gap: 14px;
+      text-align: center;
+    }
+    h1 { margin: 4px 0 0; font-size: clamp(24px, 4.5vw, 32px); }
+    p.sub { color: var(--tan); margin: 0; }
+    .ok { color: var(--success); font-weight: 700; }
+    .badge {
+      display:inline-flex; align-items:center; gap:10px; justify-content:center;
+      background: rgba(247,196,64,.12); color: var(--amber);
+      border: 1px solid rgba(247,196,64,.35);
+      padding: 8px 12px; border-radius: 999px; font-weight: 700;
+      width: max-content; margin: 0 auto;
+    }
+
+    /* ===== Inputs & Buttons (shared styles) ===== */
+    .row { display: grid; gap: 12px; }
+    @media (min-width: 700px) { .row.two { grid-template-columns: 1.2fr auto; align-items: end; } }
+    label { display: grid; gap: 6px; text-align: left; }
+    .hint { color: var(--tan); font-size: .95rem; }
+    input {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      background: rgba(255, 249, 237, 0.06); color: var(--off-white);
+      border: 1px solid rgba(255, 249, 237, 0.18);
+      outline: none; transition: background .2s, border-color .2s, box-shadow .2s;
+    }
+    input:focus {
+      background: rgba(247, 196, 64, 0.1);
+      border-color: var(--amber);
+      box-shadow: 0 0 0 4px rgba(247, 196, 64, 0.16);
+      color: var(--espresso);
+    }
+
+    .btn {
+      border: none; border-radius: 999px; padding: 10px 22px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--amber-deep));
+      color: var(--espresso);
+      box-shadow: 0 8px 16px rgba(245, 155, 26, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      background: rgba(255, 249, 237, 0.14);
+      color: var(--off-white);
+      border: 1px solid rgba(255, 249, 237, 0.3);
+    }
+    .btn-ghost:hover {
+      background: rgba(247, 196, 64, 0.24);
+      color: var(--espresso);
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+    .btn[disabled] {
+      opacity: .6; filter: grayscale(.2);
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
+
+    footer {
+      padding: 24px clamp(24px, 6vw, 72px) 48px;
+      color: rgba(255, 249, 237, 0.6);
+      font-size: 0.85rem;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    }
+  
+    @media (max-width:680px){
+      header{padding:20px 18px 12px;}
+      .nav{flex-direction:column;align-items:flex-start;gap:16px;}
+      .nav-links{width:100%;flex-wrap:wrap;gap:12px;}
+      .nav-links a{display:inline-flex;align-items:center;}
+      .cta-group{width:100%;display:flex;gap:10px;}
+      .cta-group .btn{flex:1;text-align:center;}
+    }
+
+</style>
+  <script src="scripts/theme.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="nav">
+      <a class="brand" href="happi-hour.html">
+        <span class="brand-logo"><img src="assets/happi-hour-logo-transparent.png" alt="" style="width:100%;height:100%;object-fit:contain"></span>
+        Happi Hour
+      </a>
+            <div class="nav-links">
+        <a class="nav-link-icon" href="happi-hour.html" aria-label="Deals">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5V6a2 2 0 0 0-2-2h-5.5a2 2 0 0 0-1.414.586l-7.5 7.5a2 2 0 0 0 0 2.828l4.5 4.5a2 2 0 0 0 2.828 0l7.5-7.5A2 2 0 0 0 21 11.5Z"></path>
+          <path d="M16 8h.01"></path>
+        </svg>
+          <span class="sr-only">Deals</span>
+        </a>
+
+        <a class="nav-link-icon" href="shop.html" aria-label="Shop">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"></path>
+          <path d="M6 7h12"></path>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+        </svg>
+          <span class="sr-only">Shop</span>
+        </a>
+
+                <a class="nav-link-icon" href="notifications.html" aria-label="Notifications">
+          <svg class="nav-icon-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="sr-only">Notifications</span>
+        </a>
+      </div>
+
+      <div class="cta-group" id="nav-auth-slot">
+        <a class="btn btn-primary" href="auth.html">Sign In</a>
+      </div>
+</nav>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="title">
+      <div class="badge">🍹 Happi Hour</div>
+      <div class="ok">✔ Account created</div>
+      <h1 id="title">Check your email to confirm</h1>
+      <p class="sub">We sent a confirmation link to <strong id="email-label">your email</strong>. Once you confirm, you’ll be able to access your profile.</p>
+
+      <div class="row two" style="margin-top:8px;">
+        <label for="confirm-email">
+          <span class="hint">Resend confirmation to</span>
+          <input id="confirm-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </label>
+        <button id="resend-btn" class="btn btn-ghost" type="button" style="height:44px;">Resend</button>
+      </div>
+
+      <div class="actions">
+        <button id="open-home" class="btn btn-primary" type="button">Go to home</button>
+        <button id="go-profile" class="btn btn-ghost" type="button" disabled title="Confirm email to continue">Go to profile</button>
+      </div>
+
+      <p id="auto-redirect-msg" class="hint" style="text-align:center" hidden role="status"></p>
+
+      <p class="hint" style="text-align:center">Tip: open the email on this device and tap the link - it will sign you in and return you to this page.</p>
+
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2025 Happi Hour</span>
+    <span>Made for the nightlife folks who love a good deal.</span>
+    <a href="support.html">Support</a>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+
+  <script>
+
+    const SUPABASE_URL = "https://tnkffpdarwvyrgtcmimb.supabase.co";
+
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRua2ZmcGRhcnd2eXJndGNtaW1iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgwNzc5NDEsImV4cCI6MjA3MzY1Mzk0MX0.Db1supuxxEEngxI0MX3IImRAS9W8ColwZDO7j0CWeLA";
+
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+
+
+    const emailInput = document.getElementById('confirm-email');
+
+    const emailLabel = document.getElementById('email-label');
+
+    const resendBtn  = document.getElementById('resend-btn');
+
+    const homeBtn    = document.getElementById('open-home');
+
+    const profileBtn = document.getElementById('go-profile');
+
+    const statusMessage = document.getElementById('auto-redirect-msg');
+
+
+
+    const CONFIRMATION_PAGE = 'account-created.html';
+
+    const REDIRECT_TARGET = 'index.html';
+
+    const REDIRECT_DELAY_MS = 5000;
+
+
+
+    let autoRedirectStarted = false;
+
+
+
+    const savedEmail = sessionStorage.getItem('hh_signup_email') || new URLSearchParams(location.search).get('email') || '';
+
+    if (savedEmail) {
+
+      emailInput.value = savedEmail;
+
+      emailLabel.textContent = savedEmail;
+
+    }
+
+
+
+    function redirectTarget(){ return `${location.origin}/${CONFIRMATION_PAGE}`; }
+
+
+
+    resendBtn.addEventListener('click', async () => {
+
+      const email = (emailInput.value || '').trim().toLowerCase();
+
+      if (!email) { emailInput.focus(); emailInput.reportValidity?.(); return; }
+
+      try {
+
+        await client.auth.resend({
+
+          type: 'signup',
+
+          email,
+
+          options: { emailRedirectTo: redirectTarget() }
+
+        });
+
+        resendBtn.textContent = 'Sent!';
+
+        setTimeout(() => resendBtn.textContent = 'Resend', 1500);
+
+        sessionStorage.setItem('hh_signup_email', email);
+
+        emailLabel.textContent = email;
+
+      } catch (e) {
+
+        alert("Couldn't resend confirmation: " + (e?.message || e));
+
+      }
+
+    });
+
+
+
+    homeBtn.addEventListener('click', () => { location.href = REDIRECT_TARGET; });
+
+
+
+    function enableProfileShortcut() {
+
+      if (profileBtn.disabled) {
+
+        profileBtn.disabled = false;
+
+        profileBtn.classList.remove('btn-ghost');
+
+        profileBtn.classList.add('btn-primary');
+
+        profileBtn.title = '';
+
+      }
+
+    }
+
+
+
+    function startAutoRedirect() {
+
+      if (autoRedirectStarted) return;
+
+      autoRedirectStarted = true;
+
+      try { sessionStorage.removeItem('hh_signup_email'); } catch (err) {}
+
+
+
+      const go = () => {
+
+        try { location.replace(REDIRECT_TARGET); }
+
+        catch (err) { location.href = REDIRECT_TARGET; }
+
+      };
+
+
+
+      if (statusMessage) {
+
+        statusMessage.hidden = false;
+
+        let remaining = Math.ceil(REDIRECT_DELAY_MS / 1000);
+
+        statusMessage.innerHTML = 'Email confirmed! Redirecting you in <span id="redirect-countdown">' + remaining + '</span>s...';
+
+        const countdownEl = document.getElementById('redirect-countdown');
+
+        const countdownTimer = setInterval(() => {
+
+          remaining -= 1;
+
+          if (remaining <= 0) {
+
+            clearInterval(countdownTimer);
+
+          }
+
+          if (countdownEl) {
+
+            countdownEl.textContent = String(Math.max(remaining, 0));
+
+          }
+
+        }, 1000);
+
+        setTimeout(() => {
+
+          clearInterval(countdownTimer);
+
+          go();
+
+        }, REDIRECT_DELAY_MS);
+
+        return;
+
+      }
+
+
+
+      setTimeout(go, 500);
+
+    }
+
+
+
+    async function checkConfirmed() {
+
+      const { data: { user }, error } = await client.auth.getUser();
+
+      if (error) return false;
+
+
+
+      if (user && (user.email_confirmed_at || user.confirmed_at)) {
+
+        enableProfileShortcut();
+
+        startAutoRedirect();
+
+        return true;
+
+      }
+
+      return false;
+
+    }
+
+
+
+    profileBtn.addEventListener('click', async () => {
+
+      if (await checkConfirmed()) {
+
+        try { sessionStorage.removeItem('hh_signup_email'); } catch (err) {}
+
+        location.href = 'profile.html';
+
+      } else {
+
+        alert('Please confirm your email first. Check your inbox for the Happi Hour link.');
+
+      }
+
+    });
+
+
+
+    let iv = setInterval(async () => { if (await checkConfirmed()) clearInterval(iv); }, 4000);
+
+
+
+    (async () => {
+
+      await client.auth.getSession();
+
+      if (location.hash.includes('access_token')) {
+
+        history.replaceState(null, '', location.pathname + location.search);
+
+      }
+
+      if (await checkConfirmed()) {
+
+        clearInterval(iv);
+
+      }
+
+    })();
+
+  </script>
+  <script type="module" src="scripts/nav-auth.js"></script>
+</body>
+</html>
+
+
+
+
+
